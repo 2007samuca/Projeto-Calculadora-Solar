@@ -1,0 +1,6 @@
+# * Ambiente virtual (cada pessoa cria o seu)
+.venv/
+# * Cache do Python
+__pycache__/
+*.pyc
+.env

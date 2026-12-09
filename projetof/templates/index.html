@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto Solar — Análise e Simulador</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Biblioteca de gráficos com fallback local caso falte internet na apresentação -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script>
+    if (typeof Chart === "undefined") {
+      document.write('<script src="{{ url_for("static", filename="chart.umd.min.js") }}"><\/script>');
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="header-conteudo">
+      <span class="badge">Dashboard &amp; Simulador Fotovoltaico</span>
+      <h1>Energia solar: quanto cresceu, quanto custa, quanto rende</h1>
+      <p>Dados históricos do Our World in Data combinados a uma calculadora de viabilidade econômica para instalação residencial.</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-topo">
+        <h2>Capacidade instalada (GW)</h2>
+        <span class="tag-grafico">Série histórica</span>
+      </div>
+      <div class="botoes" id="botoesPais" role="group" aria-label="Selecionar país ou região">
+        <button type="button" data-pais="Brazil" class="ativo">Brasil</button>
+        <button type="button" data-pais="World">Mundo</button>
+        <button type="button" data-pais="China">China</button>
+        <button type="button" data-pais="United States">EUA</button>
+        <button type="button" data-pais="Germany">Alemanha</button>
+        <button type="button" data-pais="India">Índia</button>
+      </div>
+      <p class="aviso" id="avisoCap"></p>
+      <div class="canvas-box">
+        <canvas id="graficoCap"></canvas>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-topo">
+        <h2>Preço dos módulos (US$ por watt)</h2>
+        <span class="tag-grafico">Curva de queda</span>
+      </div>
+      <p class="aviso" id="avisoPreco"></p>
+      <div class="canvas-box">
+        <canvas id="graficoPreco"></canvas>
+      </div>
+    </section>
+
+    <section class="larga">
+      <div class="section-topo">
+        <h2>Simulação de instalação</h2>
+        <div class="presets">
+          <span>Cenários rápidos:</span>
+          <button type="button" class="btn-preset" data-consumo="250" data-tarifa="0.92" data-custo="4600" data-horas="5" data-anos="25">Casa Pequena (250 kWh)</button>
+          <button type="button" class="btn-preset" data-consumo="450" data-tarifa="0.95" data-custo="4400" data-horas="5" data-anos="25">Casa Média (450 kWh)</button>
+          <button type="button" class="btn-preset" data-consumo="900" data-tarifa="0.98" data-custo="4100" data-horas="5.2" data-anos="25">Residência Grande (900 kWh)</button>
+        </div>
+      </div>
+
+      <form class="formulario" id="formSimulacao">
+        <label>Consumo mensal (kWh)
+          <input id="consumo" type="number" min="1" value="400" required>
+        </label>
+        <label>Tarifa (R$/kWh)
+          <input id="tarifa" type="number" min="0.01" step="0.01" value="0.95" required>
+        </label>
+        <label>Custo por kWp (R$)
+          <input id="custo" type="number" min="1" value="4500" required>
+        </label>
+        <label>Horas de sol por dia
+          <input id="horas" type="number" min="0.1" step="0.1" value="5" required>
+        </label>
+        <label>Anos de simulação
+          <input id="anos" type="number" min="1" max="40" value="25" required>
+        </label>
+        <button type="submit" id="botaoSimular" class="principal">Calcular</button>
+      </form>
+
+      <p class="aviso erro" id="avisoSim"></p>
+
+      <div class="resultados" id="resultados"></div>
+
+      <div class="abas-simulacao">
+        <button type="button" class="aba ativa" data-alvo="painelGrafico">Gráfico de Retorno</button>
+        <button type="button" class="aba" data-alvo="painelTabela">Tabela Ano a Ano</button>
+      </div>
+
+      <div id="painelGrafico" class="canvas-box">
+        <canvas id="graficoGanho"></canvas>
+      </div>
+
+      <div id="painelTabela" class="tabela-wrapper" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th>Ano</th>
+              <th>Economia Acumulada</th>
+              <th>Ganho Líquido</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>Projeto final de CPE • Fonte dos dados: Our World in Data (OWID).</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

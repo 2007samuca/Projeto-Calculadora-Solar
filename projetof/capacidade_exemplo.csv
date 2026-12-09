@@ -1,0 +1,17 @@
+Entity,Code,Year,Capacidade solar instalada (GW)
+Brazil,BRA,2016,0.1
+Brazil,BRA,2017,1.2
+Brazil,BRA,2018,2.4
+Brazil,BRA,2019,4.6
+Brazil,BRA,2020,8.0
+Brazil,BRA,2021,13.0
+Brazil,BRA,2022,24.1
+Brazil,BRA,2023,37.4
+World,OWID_WRL,2016,300
+World,OWID_WRL,2017,390
+World,OWID_WRL,2018,480
+World,OWID_WRL,2019,590
+World,OWID_WRL,2020,715
+World,OWID_WRL,2021,845
+World,OWID_WRL,2022,1050
+World,OWID_WRL,2023,1420
