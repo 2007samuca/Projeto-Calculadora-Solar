@@ -19,7 +19,7 @@ Mostra a evolução da capacidade solar instalada (GW) e do preço dos módulos 
 
 ## Clonagem
 ```bash
-git clone https://github.com/USUARIO/REPOSITORIO.git
+git clone (https://github.com/2007samuca/Projeto-Calculadora-Solar)
 cd REPOSITORIO
 ```
 
